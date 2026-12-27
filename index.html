@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Just Run a Bit — Got a minute?</title>
+  <link rel="stylesheet" href="style.css" />
+  <svg style="position: absolute; width: 0; height: 0">
+    <defs>
+      <symbol
+        id="road"
+        viewBox="0 0 700 450"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path
+          fill="#995021"
+          d="M0 195L130 104 337 230 420 207 554 242 700 145V450H0"
+        />
+        <path fill="#512e1e" d="M0 219Q110 158 260 241T700 189V450H0" />
+        <path fill="#130f0b" d="M0 266Q200 337 700 239V450H0" />
+        <path
+          fill="#ffb76e"
+          d="M504 271C385 302 675 276 480 326S314 370 388 396Q435 418 255 450H390Q500 422 413 391C282 348 637 334 547 297Q452 288 504 271"
+        />
+      </symbol>
+    </defs>
+  </svg>
+  <header id="top">
+    <svg class="world"><use href="#road" /></svg>
+    <nav>
+      <img src="logo.png" alt="Just Run a Bit" /><a href="#timer"
+        >How it works</a
+      ><a href="#runs">My Runs</a><a href="#try">Try it ↓</a>
+    </nav>
+    <section class="pair hero">
+      <div>
+        <small>Free Android running app</small>
+        <h1>Got a<br /><em>minute?</em></h1>
+        <p>
+          That’s enough for a run. Take it at your pace, walk when you like and
+          carry on if it feels good.
+        </p>
+        <a class="pill" href="#timer">Try the one-minute timer →</a>
+        <p class="note">Free · Works offline · No account or ads</p>
+      </div>
+      <div style="text-align: center">
+        <div class="phone">
+          <svg class="world"><use href="#road" /></svg
+          ><img id="brand" alt="" /><strong
+            >Ready when<br /><em>you are.</em></strong
+          ><button class="go" onclick="begin(false)">
+            ▶<br />Start<br /><span style="font-size: 18px"
+              >1 minute run</span
+            ></button
+          ><button class="outline" onclick="begin(true)">Run / Walk</button>
+          <div class="line">
+            <a href="#top"><em>Home</em></a
+            ><a href="#runs">My Runs</a>
+          </div>
+        </div>
+        <button class="theme" onclick="toggleDay()">Show daylight</button>
+      </div>
+    </section>
+  </header>
+  <div class="strip">One minute is enough.　 Anything more is a bonus.</div>
+  <section class="pair" id="timer">
+    <div>
+      <small>01　 /　 Interactive timer preview</small>
+      <h2>Run a bit.<br /><em>See how you feel.</em></h2>
+      <p>
+        The first ring fills in a minute. Run / Walk alternates 20 seconds
+        running with 40 seconds walking in this demo. Keep going and the next
+        ones fill at 5, 15, 30 and 60 minutes. Try a time below.
+      </p>
+      <div class="chips" id="times"></div>
+      <p>
+        <button class="pill" id="play" onclick="begin(false)">
+          Start a minute
+        </button>
+        <button onclick="reset()">Reset</button>
+      </p>
+      <div class="note">This browser demo saves nothing.</div>
+    </div>
+    <div class="clock">
+      <svg viewBox="0 0 320 320" id="face"></svg>
+      <div>
+        <small id="state">Preview</small><span id="digits">00:42</span
+        ><small id="caption"></small>
+      </div>
+    </div>
+  </section>
+  <div class="paper">
+    <section class="pair" id="runs">
+      <div>
+        <small>02　 /　 My Runs</small>
+        <h2>Look what<br />you did.</h2>
+        <p>
+          A minute on Monday. A walk break on Wednesday. A longer outing on
+          Saturday. See how those little trips add up.
+        </p>
+        <p>
+          Swipe the top row for your week, calendar and time of day. Explore the
+          row below to see your minutes add up.
+        </p>
+        <div class="note">
+          Sample runs only. Rest days never reset your progress.
+        </div>
+      </div>
+      <iframe
+        class="frame"
+        title="Try the My Runs charts"
+        srcdoc='&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;title&gt;Ember • My Runs&lt;/title&gt;&lt;style&gt;
+@font-face{font-family:r;src:url(BebasNeue.ttf)}*{box-sizing:border-box}body{margin:0;background:#fff5e6;color:#291c12;font:16px "Segoe UI";padding:30px 36px}header,.line{display:flex;align-items:center;justify-content:space-between}header{font:43px r;margin-bottom:18px}small{font:bold 12px Arial;letter-spacing:1.5px;text-transform:uppercase}main{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}article{background:linear-gradient(150deg,#32241a,#15110e 75%);border-radius:24px;color:#fff2df;padding:22px;height:350px;display:flex;flex-direction:column}b{font-size:32px;letter-spacing:-1px}small,a{color:#ffb966}header small{color:#513c28}p{margin:auto 0 0;color:#f1d9bd;font-size:15px;border-top:1px solid #ffffff26;padding-top:12px}svg{display:block;width:100%;height:175px}text{font:13px "Segoe UI";fill:#f6dec2}.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;margin:6px 0;font-size:13px}.grid span{height:22px}.grid i{background:#ffbb68;color:#251711;border-radius:16px;display:inline-block;width:26px;font:700 14px/22px Arial}.grid strong{color:#e8ad74}.chart{margin:auto 0}.detail{font-size:14px;color:#e5c1a4}.chart .line{margin:9px 0}.rail{height:10px;border-radius:9px;background:#47382c}.rail div{height:100%;background:linear-gradient(90deg,#e2773a,#ffcf78);border-radius:10px}footer{margin-top:18px;font-weight:600;font-size:14px}
+body{width:100%;margin:auto;max-width:1200px;padding:30px}article{min-width:0;scroll-snap-align:center;border:1px solid #513725}button{font:inherit;cursor:pointer;color:inherit;border:none;background:none}button:focus-visible{outline:3px solid #f58d31}nav{display:flex;gap:9px;align-items:center;justify-content:center;min-height:62px}nav button{width:44px;height:44px;font-size:28px;border-radius:50%;background:#392618;color:#ffbe7b}nav button:disabled{opacity:.3}nav .dot{background:none;width:23px;padding:0}nav .dot:after{content:&#x27;&#x27;;width:8px;height:8px;background:#bda691;border-radius:8px;display:block;margin:auto}nav .dot[aria-current=true]:after{background:#bb4d16;width:21px}body:not(.board){max-width:460px;background:#15100c;color:#fff1dc;padding:24px 15px}body:not(.board) main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}body:not(.board) article{flex:0 0 100%;height:380px}body:not(.board) header{font:bold 35px "Segoe UI"}body:not(.board) small{color:#ffbb75}body:not(.board) nav button:not(.dot){background:#38281e}body:not(.board) .dot[aria-current=true]:after{background:#ffaf58}.board nav,.board aside{display:none}.board main{grid-template-columns:repeat(4,1fr);gap:16px}.board{max-width:1480px}.board article{padding:18px;height:345px}.board b{font-size:27px}aside{font-size:14px}aside button{border:1px solid #664731;border-radius:30px;padding:9px 13px;margin:4px 3px}aside button[aria-pressed=true]{background:#ffc379;color:#28150c}footer{color:#aa8e75;font-size:13px}.point{cursor:pointer}.point:hover,.point:focus{fill:#ff7420;stroke:#fff;stroke-width:3px}nav{gap:4px}@media(max-width:370px){nav .dot{width:18px}article{padding:15px}b{font-size:27px}}body:not(.board){max-width:460px;padding:0;background:#140f0b}main{display:none!important}.phone{padding:18px;background:#140f0b;color:#fff1db;width:100%;border-radius:32px;min-width:0}.phone header{font:bold 32px "Segoe UI";margin:0 0 14px}.phone header small{color:#ffc888}.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.deck article{flex:0 0 100%;height:244px!important;padding:14px 18px;display:grid;grid-template-rows:17px 38px 1fr 36px}.deck b{font-size:27px}.deck small{font-size:11px}.deck .chart{width:100%}.deck svg{height:115px}.deck p{font-size:13px;padding-top:5px;line-height:16px;margin:0}.grid{gap:0;margin:0;font-size:12px}.grid span{height:19px}.grid i{font-size:12px;width:23px;line-height:18px}.deck .line{margin:3px 0;font-size:14px}.rail{height:7px}.ctrl{display:flex;align-items:center;justify-content:center;height:40px}.ctrl button{padding:0;height:40px;width:38px;color:#ffd090;font-size:24px}.ctrl button[data-dot]{width:24px}.ctrl button[data-dot]:after{display:block;content:"";width:7px;height:7px;background:#665243;border-radius:10px;margin:auto}.ctrl button[aria-current=true]:after{width:21px;background:#ffb058}.ctrl button:disabled{opacity:.25}.med{background:#30241b;padding:12px;border-radius:17px}.med summary{cursor:pointer;list-style:none;font-weight:bold}.med summary:after{content:&#x27;View  ›&#x27;;float:right;color:#ffc077}.med[open] summary:after{content:&#x27;Close&#x27;}.med svg{display:inline-block;width:29px;height:34px;vertical-align:middle;margin-right:8px}.med div{padding:12px 4px}.med div svg{width:64px;height:68px}.base{display:flex;gap:12px;justify-content:space-around;margin-top:12px;padding-top:10px;border-top:1px solid #564731;font-weight:600;font-size:14px}.base strong{color:#ffc377}#preview{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.sheet:not(.board){max-width:none;padding:24px 36px;background:#fff1dc;color:#28160d}.sheet h1{font:44px r;margin:0 0 14px}.sheet h1 span{float:right;font:bold 13px "Segoe UI";padding-top:18px}.sheet .phone{box-shadow:0 5px 12px #532e1824}.sheet .deck p{font-size:13px}.sheet .point{pointer-events:none}.deck .chart svg text{font-size:16px}.big{font:56px r;color:#ffbd74}.mini{display:flex;align-items:center;gap:12px}.mini svg{width:90px}.deck .chart .mini svg text{font-size:24px} @media(max-width:355px){.phone{padding:10px}.deck b{font-size:23px}.deck p{font-size:12px}}
+.deck article{grid-template-rows:20px 42px 1fr;height:234px!important;background:linear-gradient(145deg,#32251c,#211a14);border:1px solid #493729}.deck p{display:none}.deck svg{height:145px}.deck b{font:700 31px/1.2 "Segoe UI";letter-spacing:-1px}.deck small{font:600 14px "Segoe UI";text-transform:none;letter-spacing:0;color:#ffbc77}.deck .chart svg text{font-size:14px}.deck .line{margin:8px 0}.deck .chart .big{font:700 36px "Segoe UI"}.deck .grid span{height:23px}.deck .grid i{line-height:21px}.ctrl{height:43px}.deck .chart .mini svg{width:50%}.sheet .phone{padding-bottom:20px}.deck .chart .rail{height:8px}.deck .chart .rail div{background:linear-gradient(90deg,#ff8a4a,#ffc16c)}.deck .grid{margin-top:5px}.deck .grid strong{font-weight:500}.deck .grid span{font-size:14px}.deck article b{white-space:nowrap}.deck .mini{justify-content:center}.deck .point{stroke:#2b1e14;stroke-width:2px}&lt;/style&gt;&lt;main&gt;&lt;/main&gt;&lt;script&gt;
+const add=(name,title,chart,caption)=&gt;document.querySelector(&#x27;main&#x27;).innerHTML+=&#x27;&lt;article&gt;&lt;small&gt;&#x27;+name+&#x27;&lt;/small&gt;&lt;b&gt;&#x27;+title+&#x27;&lt;/b&gt;&lt;div class=chart&gt;&#x27;+chart+&#x27;&lt;/div&gt;&lt;p&gt;&#x27;+caption+&#x27;&lt;/p&gt;&lt;/article&gt;&#x27;;
+const svg=x=&gt;&#x27;&lt;svg viewBox="0 0 300 170"&gt;&#x27;+x+&#x27;&lt;/svg&gt;&#x27;,list=(n,f)=&gt;Array.from({length:n},(_,i)=&gt;f(i)).join(&#x27;&#x27;),txt=(x,y,s)=&gt;&#x27;&lt;text text-anchor="middle" x="&#x27;+x+&#x27;" y="&#x27;+y+&#x27;"&gt;&#x27;+s+&#x27;&lt;/text&gt;&#x27;;
+add(&#x27;This week&#x27;,&#x27;6 min 30 sec&#x27;,svg(list(7,i=&gt;{let h=[30,3,60,3,3,105,3][i],x=22+i*43;return &#x27;&lt;rect x="&#x27;+(x-12)+&#x27;" y="&#x27;+(136-h)+&#x27;" width="24" height="&#x27;+h+&#x27;" rx="10" fill="&#x27;+(h===3?&#x27;#76563e&#x27;:i===5?&#x27;#ff905c&#x27;:&#x27;#ffc477&#x27;)+&#x27;"/&gt;&#x27;+txt(x,158,&#x27;MTWTFSS&#x27;[i])+txt(x,125-h,[&#x27;1:00&#x27;,&#x27;&#x27;,&#x27;2:00&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;3:30&#x27;,&#x27;&#x27;][i])})), &#x27;You made time for yourself on three days.&#x27;);
+let dates=[1,4,6,10,13,15,18,21,22,24,27];
+add(&#x27;June&#x27;,&#x27;11 active days&#x27;,&#x27;&lt;div class=grid&gt;&#x27;+list(7,i=&gt;&#x27;&lt;strong&gt;&#x27;+&#x27;MTWTFSS&#x27;[i]+&#x27;&lt;/strong&gt;&#x27;)+list(30,i=&gt;&#x27;&lt;span&gt;&#x27;+(dates.includes(i+1)?&#x27;&lt;i&gt;&#x27;+(i+1)+&#x27;&lt;/i&gt;&#x27;:i+1)+&#x27;&lt;/span&gt;&#x27;)+&#x27;&lt;/div&gt;&#x27;,&#x27;Eleven days out, at your own pace.&#x27;);
+let points=&#x27;12,128 39,114 66,119 93,91 120,101 147,112 174,74 201,85 228,128 255,106 282,73&#x27;;
+add(&#x27;June outings&#x27;,&#x27;Time per outing&#x27;,svg(&#x27;&lt;defs&gt;&lt;linearGradient id="g" x2="0" y2="1"&gt;&lt;stop stop-color="#ff9944" stop-opacity=".45"/&gt;&lt;stop offset="1" stop-color="#ff9944" stop-opacity="0"/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;path fill="url(#g)" d="M12 150 L&#x27;+points+&#x27; L282 150Z"/&gt;&lt;polyline points="&#x27;+points+&#x27;" fill="none" stroke="#ffbd6e" stroke-width="3"/&gt;&#x27;+points.split(&#x27; &#x27;).map(p=&gt;&#x27;&lt;circle cx="&#x27;+p.split(&#x27;,&#x27;)[0]+&#x27;" cy="&#x27;+p.split(&#x27;,&#x27;)[1]+&#x27;" r="4" fill="#ffe2a8"/&gt;&#x27;).join(&#x27;&#x27;)+txt(25,158,&#x27;1 Jun&#x27;)+txt(270,158,&#x27;27 Jun&#x27;)+txt(265,54,&#x27;3:30&#x27;)), &#x27;Every dot counts, even the shorter ones.&#x27;);
+add(&#x27;June rhythm&#x27;,&#x27;When you go out&#x27;,list(3,i=&gt;&#x27;&lt;div class=line&gt;&lt;span&gt;&#x27;+[&#x27;Morning&#x27;,&#x27;Afternoon&#x27;,&#x27;Evening&#x27;][i]+&#x27;&lt;/span&gt;&lt;strong&gt;&#x27;+[6,2,3][i]+&#x27;&lt;/strong&gt;&lt;/div&gt;&lt;div class=rail&gt;&lt;div style="width:&#x27;+([100,33,50][i])+&#x27;%"&gt;&lt;/div&gt;&lt;/div&gt;&#x27;),&#x27;Six mornings started with a run.&#x27;);
+
+const times=[60,90,75,160,135,105,205,180,60,120,210],fmt=t=&gt;Math.floor(t/60)+&#x27;:&#x27;+String(t%60).padStart(2,&#x27;0&#x27;);
+let sum=0;
+const stairs=times.map((v,i)=&gt;&#x27;H&#x27;+(14+i*27)+&#x27;V&#x27;+(140-(sum+=v)/11)).join(&#x27;&#x27;);
+add(&#x27;June total&#x27;,&#x27;23 min 20 sec&#x27;,svg(&#x27;&lt;path d="M14 140&#x27;+stairs+&#x27;" fill="none" stroke="#ffb664" stroke-width="5" stroke-linejoin="round"/&gt;&#x27;+txt(34,158,&#x27;1 Jun&#x27;)+txt(266,158,&#x27;27 Jun&#x27;)+txt(248,16,&#x27;23:20&#x27;)), &#x27;All 11 outings added together, one minute at a time.&#x27;);
+const cards=[...document.querySelector(&#x27;main&#x27;).children];
+cards[2].querySelector(&#x27;polyline&#x27;).setAttribute(&#x27;points&#x27;,times.map((t,i)=&gt;(12+i*27)+&#x27;,&#x27;+(150-t*22/60)).join(&#x27; &#x27;));cards[2].querySelector(&#x27;path&#x27;).remove();
+cards[2].querySelectorAll(&#x27;circle&#x27;).forEach((c,i)=&gt;{c.setAttribute(&#x27;cy&#x27;,150-times[i]*22/60);c.setAttribute(&#x27;class&#x27;,&#x27;point&#x27;);c.setAttribute(&#x27;r&#x27;,7);c.setAttribute(&#x27;tabindex&#x27;,0);c.setAttribute(&#x27;aria-label&#x27;,dates[i]+&#x27; June · &#x27;+fmt(times[i]));c.onclick=c.onfocus=()=&gt;cards[2].querySelector(&#x27;p&#x27;).textContent=c.getAttribute(&#x27;aria-label&#x27;)});
+
+add(&#x27;June • All outings&#x27;,&#x27;You came back&#x27;,svg(list(11,j=&gt;&#x27;&lt;circle cx="&#x27;+(27+j%6*48)+&#x27;" cy="&#x27;+(48+Math.floor(j/6)*70)+&#x27;" r="19" fill="&#x27;+(j?&#x27;#ffbc71&#x27;:&#x27;#fff1ce&#x27;)+&#x27;"/&gt;&lt;path stroke="#471f0b" stroke-width="4" fill="none" d="M&#x27;+(18+j%6*48)+&#x27; &#x27;+(48+Math.floor(j/6)*70)+&#x27;l7 7 12-14"/&gt;&#x27;)), &#x27;One first outing. Ten more times you chose to go out.&#x27;);
+add(&#x27;June • Short outings&#x27;,&#x27;Little runs add up&#x27;,&#x27;&lt;div class=mini&gt;&lt;div class=big&gt;6:30&lt;/div&gt;&#x27;+svg(list(5,j=&gt;&#x27;&lt;rect x="&#x27;+(j*57+8)+&#x27;" y="&#x27;+(150-[60,90,75,105,60][j])+&#x27;" width="40" height="&#x27;+[60,90,75,105,60][j]+&#x27;" rx="15" fill="#ffb264"/&gt;&#x27;)).replace(&#x27;0 0 300 170&#x27;,&#x27;0 0 300 170&#x27;)+&#x27;&lt;/div&gt;&#x27;, &#x27;Your five outings under two minutes added up to six and a half minutes.&#x27;);
+add(&#x27;June • Your story&#x27;,&#x27;Room for a break&#x27;,svg(list(7,j=&gt;&#x27;&lt;circle cx="&#x27;+(22+j*42)+&#x27;" cy="74" r="&#x27;+(j===0||j===4?&#x27;17&#x27;:&#x27;5&#x27;)+&#x27;" fill="&#x27;+(j===0||j===4?&#x27;#ffbe6a&#x27;:&#x27;#967562&#x27;)+&#x27;"/&gt;&#x27;+txt(22+j*42,120,6+j))), &#x27;You took a break after 6 June and headed out again on 10 June.&#x27;);
+const all=[...document.querySelector(&#x27;main&#x27;).children];
+const labels=[&#x27;This week&#x27;,&#x27;June&#x27;,&#x27;Time per outing&#x27;,&#x27;Time of day&#x27;,&#x27;June total&#x27;,&#x27;Back again&#x27;,&#x27;Under 2 minutes&#x27;,&#x27;After a break&#x27;];
+const values=[&#x27;6 min 30 sec&#x27;,&#x27;11 active days&#x27;,&#x27;11 outings&#x27;,&#x27;11 outings&#x27;,&#x27;23 min 20 sec&#x27;,&#x27;10 returns&#x27;,&#x27;5 outings&#x27;,&#x27;6 → 10 June&#x27;];
+all.forEach((card,i)=&gt;{card.querySelector(&#x27;small&#x27;).textContent=labels[i];card.querySelector(&#x27;b&#x27;).textContent=values[i];card.querySelector(&#x27;p&#x27;).remove()});
+function selectPoint(c,i){cards[2].querySelector(&#x27;b&#x27;).textContent=dates[i]+&#x27; Jun · &#x27;+fmt(times[i])}
+cards[2].querySelectorAll(&#x27;circle&#x27;).forEach((c,i)=&gt;{c.onclick=c.onfocus=()=&gt;selectPoint(c,i)});
+const sheet=location.hash===&#x27;#compare&#x27;;
+if(sheet){document.body.className=&#x27;sheet&#x27;;document.body.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;h1&gt;Ember　 /　 My Runs&lt;span&gt;SAMPLE RUNS　 /　 JUNE 2026&lt;/span&gt;&lt;/h1&gt;&lt;div id="preview"&gt;&lt;/div&gt;&#x27;)}
+function row(parent,ids,start,label){
+const d=document.createElement(&#x27;div&#x27;), c=document.createElement(&#x27;div&#x27;);d.className=&#x27;deck&#x27;;d.tabIndex=0;d.setAttribute(&#x27;aria-label&#x27;,label);c.className=&#x27;ctrl&#x27;;parent.append(d,c);
+ids.forEach(i=&gt;d.append(sheet?all[i].cloneNode(true):all[i]));
+const buttons=[&#x27;‹&#x27;,...ids.map(()=&gt;&#x27;&#x27;),&#x27;›&#x27;].map((v,j)=&gt;{let b=document.createElement(&#x27;button&#x27;);b.innerText=v;b.setAttribute(&#x27;aria-label&#x27;,v?(j?&#x27;Next&#x27;:&#x27;Previous&#x27;):all[ids[j-1]].querySelector(&#x27;b&#x27;).textContent);if(!v)b.dataset.dot=&#x27;&#x27;;c.append(b);return b});
+let current=start;
+function move(i,smooth=true){d.scrollTo({left:Math.max(0,Math.min(ids.length-1,i))*(d.clientWidth+14),behavior:smooth&amp;&amp;!matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;smooth&#x27;:&#x27;instant&#x27;});sync()}
+function sync(){current=Math.round(d.scrollLeft/(d.clientWidth+14));buttons.forEach((b,j)=&gt;b.setAttribute(&#x27;aria-current&#x27;,j===current+1));buttons[0].disabled=!current;buttons.at(-1).disabled=current===ids.length-1}
+buttons.forEach((b,j)=&gt;b.onclick=()=&gt;move(j===0?current-1:j===buttons.length-1?current+1:j-1));d.onscroll=sync;d.onkeydown=e=&gt;{if([&#x27;ArrowLeft&#x27;,&#x27;ArrowRight&#x27;].includes(e.key)){e.preventDefault();move(current+(e.key===&#x27;ArrowLeft&#x27;?-1:1))}};move(start,false);new ResizeObserver(()=&gt;move(current,false)).observe(d)
+}
+for(let i=0;i&lt;(sheet?3:1);i++){
+ const phone=document.createElement(&#x27;div&#x27;);phone.className=&#x27;phone&#x27;;(sheet?document.querySelector(&#x27;#preview&#x27;):document.body).append(phone);phone.innerHTML=&#x27;&lt;header&gt;My Runs&lt;small&gt;June 2026&lt;/small&gt;&lt;/header&gt;&#x27;;
+ row(phone,[0,1,3],i,&#x27;Activity&#x27;);row(phone,[4,2,5,6,7],[0,1,3][i],&#x27;Your story&#x27;);
+ const medal=&#x27;&lt;svg viewBox="0 0 40 50"&gt;&lt;path fill="#ff8945" d="M4 0H15L20 10 25 0H36L24 22H16Z"/&gt;&lt;circle cx="20" cy="31" r="16" fill="#351d11" stroke="#ffc575" stroke-width="3"/&gt;&lt;text x="20" y="37" text-anchor="middle" style="font:bold 17px Arial"&gt;1&lt;/text&gt;&lt;/svg&gt;&#x27;;
+ phone.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;details class=med&gt;&lt;summary&gt;&#x27;+medal+&#x27;My medals&lt;/summary&gt;&lt;div&gt;&#x27;+medal+&#x27;First minute · 1 June&lt;/div&gt;&lt;/details&gt;&lt;div class=base&gt;&lt;span&gt;Home&lt;/span&gt;&lt;strong&gt;My Runs&lt;/strong&gt;&lt;/div&gt;&#x27;);
+}
+if(sheet) document.querySelectorAll(&#x27;.phone&#x27;)[1].querySelectorAll(&#x27;.point&#x27;).forEach((c,i)=&gt;{c.style.pointerEvents=&#x27;auto&#x27;;c.onclick=()=&gt;c.closest(&#x27;article&#x27;).querySelector(&#x27;b&#x27;).textContent=dates[i]+&#x27; Jun · &#x27;+fmt(times[i])});
+if(!sheet)document.body.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;center style="color:#ccac88;font-size:13px;padding:10px"&gt;Sample runs · Swipe either row&lt;/center&gt;&#x27;)
+&lt;/script&gt;
+'
+      ></iframe>
+    </section>
+  </div>
+  <section class="pair">
+    <div>
+      <small>03　 /　 My medals</small>
+      <h2>Firsts worth<br /><em>keeping.</em></h2>
+      <p>
+        Find your medals inside My Runs. Each one marks the first time a saved
+        outing reached that length. Only earned medals appear.
+      </p>
+      <p class="note">
+        Sample collection · Open the full set below to see the designs.
+      </p>
+    </div>
+    <div class="dashboard">
+      <div id="medals">
+        <p>Firsts worth keeping. Tap a medal to see when you earned it.</p>
+        <div class="gallery" id="collection"></div>
+        <div id="story" aria-live="polite"></div>
+        <button
+          class="outline"
+          style="margin-top: 15px"
+          id="reveal"
+          onclick="medalList(!all)"
+        >
+          Preview all six designs
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="pair" id="try">
+    <div>
+      <small>04　 /　 Android widgets</small>
+      <h2>One tap<br /><em>from home.</em></h2>
+      <p>
+        Choose the small Start button or a wide widget with your weekly time.
+        Tap to start or return to a run.
+      </p>
+      <p class="note">Free Android app · Google Play launch planned.</p>
+    </div>
+    <div class="widget">
+      <svg class="world"><use href="#road" /></svg><small>This week</small>
+      <h3>6 min 30 sec</h3>
+      <br /><button class="pill" onclick="begin(false)">▷　Start 1 min</button>
+    </div>
+  </section>
+  <footer>
+    <img id="footbrand" alt="Just Run a Bit" /><span
+      >Offline by design · No GPS or sign-in</span
+    ><span>© 2026 Just Run a Bit</span><a href="privacy.html">Privacy</a
+    ><a href="#top">Back to top ↑</a>
+  </footer>
+  <script src="demo.js"></script>
+</html>
